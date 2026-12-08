@@ -1,3 +1,8 @@
+#***********************************************************************************
+#*
+######################### this script is based on Alburez calculation
+
+
 #install.packages("kinship2")
 #library(kinship2)
 library(readxl)
@@ -31,6 +36,8 @@ females<-females[,-1]
 males<-males[,-1]
 fertf<-fertf[,-1]
 
+
+?kin_time_variant_2sex
 system.time( h<-kin_time_variant_2sex(
   pf = females,
   pm = males,
@@ -44,11 +51,15 @@ system.time( h<-kin_time_variant_2sex(
   nm = NULL,
   output_cohort = NULL,
   output_period = c(1950:2100),
-  output_kin = c("a","c","d","gd","ggd","ggm","gm","m","n","s"),
+  output_kin =NULL,
   list_output = FALSE
 ))
 
+table(h$kin)
+c("a","c","d","gd","ggd","ggm","gm","m","n","s")
+df<- filter(h, year == 1950 | year == 2000| year ==2050 | year ==2100)
 
+table(df$kin)
 #####**********************************************************************
 ############### start analysing and preparying output 
 #### plot ASFR for iran 1950 - 2100
