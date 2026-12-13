@@ -61,16 +61,17 @@ library(writexl)
 
 options(scipen = 999)
 
-
+getwd()
 # ------------------------------------------------------------
 # 1. DEFINE DIRECTORIES
 # ------------------------------------------------------------
 
 # Main project folder
-project_dir <- path.expand("~/Desktop/rsocsim_project")
+#project_dir <- path.expand("~/Desktop/rsocsim_project")
+project_dir <- path.expand("C:/Users/m.khalili/Desktop/rsocsim_project")
 
 # Raw Excel file
-excel_file <- path.expand("~/Desktop/iran.xlsx")
+excel_file <- path.expand("C:/Users/m.khalili/Desktop/iran.xlsx")
 
 # Create project folder
 dir.create(project_dir, recursive = TRUE,
@@ -623,8 +624,8 @@ asfr_sim <- rsocsim::estimate_fertility_rates(
   year_min = 1950,
   year_max = 2051,
   year_group = 5,
-  age_min_fert = 10,
-  age_max_fert = 55,
+  age_min_fert = 15,
+  age_max_fert = 49,
   age_group = 5
 )
 
@@ -635,7 +636,7 @@ asmr_sim <- rsocsim::estimate_mortality_rates(
   year_min = 1950,
   year_max = 2051,
   year_group = 5,
-  age_max_mort = 110,
+  age_max_mort = 100,
   age_group = 5
 )
 
