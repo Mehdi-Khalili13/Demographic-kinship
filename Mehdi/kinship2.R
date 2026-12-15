@@ -18,7 +18,7 @@ library(gganimate)
 library(devtools)
 library(DemoKin)
 library(fields)
-
+library(future)
 
 ############## iran data 
 females<-read_excel("/Users/mehdikhalili/Desktop/temporary/kinship/iranSx.xlsx", sheet = "f")
